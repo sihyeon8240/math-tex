@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/common.sh"
+if (($# != 1)) || [[ ! $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]; then
+  echo 'Usage: scripts/new-book <course-name>' >&2
+  exit 2
+fi
+if ! git -C "$root/books" rev-parse --resolve-git-dir .git >/dev/null 2>&1; then
+  echo 'Restore the books repository or run "git init -b main books" from the project root.' >&2
+  exit 1
+fi
+dir="$root/books/$1"
+mkdir "$dir"
+mkdir "$dir"/{chapters,appendices,figures}
+IFS=-_ read -r -a words <<<"$1"
+printf -v title '%s ' "${words[@]^}"
+sed "s/Course Title/${title% }/" "$root/templates/book.tex" >"$dir/book.tex"
+cp "$root/templates/book-macros.sty" "$dir/"
+touch "$dir/references.bib"
+echo "Edit the title in $dir/book.tex"

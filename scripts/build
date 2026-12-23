@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/common.sh"
+
+options=()
+if [[ ${1-} == --watch ]]; then
+  options=(-pvc -view=none)
+  shift
+fi
+if (($# != 1)); then
+  echo "Usage: scripts/build <book|file|--all>" >&2
+  exit 2
+fi
+if [[ $1 == --all && ${#options[@]} == 0 ]]; then
+  shopt -s nullglob
+  targets=("$root"/books/*/book.tex)
+  ((${#targets[@]})) || {
+    echo 'No books yet. Run scripts/new-book first.' >&2; exit 1
+  }
+else
+  targets=("$1")
+fi
+
+export TEXINPUTS=".:$root/styles:${TEXINPUTS:-}"
+for target in "${targets[@]}"; do
+  dir=$(book_dir "$target") || {
+    echo "Cannot find book for $target" >&2; exit 1
+  }
+  out="$root/build/${dir##*/}"
+  echo "Building $dir/book.tex"
+  (
+    cd "$dir"
+    mkdir -p "$out"
+    # Each \include writes its own .aux file, even on the first pass.
+    shopt -s nullglob
+    for folder in chapters/*/ appendices/*/; do
+      mkdir -p "$out/$folder"
+    done
+    latexmk -r "$root/.latexmkrc" -outdir="$out" "${options[@]}" book.tex
+  )
+  echo "$out/book.pdf"
+done

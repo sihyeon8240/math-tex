@@ -1,0 +1,31 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage{textbook}
+\usepackage{book-macros}
+\addbibresource{references.bib}
+
+\newcommand{\subjecttitle}{Course Title}
+\title{\subjecttitle}
+\hypersetup{pdftitle={\subjecttitle}}
+
+\begin{document}
+
+\frontmatter
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Huge\bfseries \subjecttitle\par}
+  \vspace*{\fill}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+
+\mainmatter
+% \include{chapters/topic/chapter}
+
+\backmatter
+% \printbibliography
+\end{document}

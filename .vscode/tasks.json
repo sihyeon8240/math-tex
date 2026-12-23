@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TeX: Build active book",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/build",
+      "args": [
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "TeX: Build all books",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/build",
+      "args": [
+        "--all"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TeX: Format current file",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/format",
+      "args": [
+        "${file}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TeX: Clean active book",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/clean",
+      "args": [
+        "${file}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TeX: New book",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/new-book",
+      "args": [
+        "${input:book}"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "book",
+      "type": "promptString",
+      "description": "Book directory name",
+      "default": "course-notes"
+    }
+  ]
+}

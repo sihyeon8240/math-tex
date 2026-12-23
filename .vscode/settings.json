@@ -1,0 +1,71 @@
+{
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "explorer.excludeGitIgnore": false,
+  "search.useIgnoreFiles": false,
+  "files.associations": {
+    "**/scripts/{build,clean,format,new-book,watch}": "shellscript"
+  },
+  "git.scanRepositories": [
+    "books"
+  ],
+  "files.exclude": {
+    "**/build": true
+  },
+  "search.exclude": {
+    "**/build/**": true,
+    "**/.git/**": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true
+  },
+  "latex-workshop.latex.search.rootFiles.include": [
+    "books/*/book.tex"
+  ],
+  "latex-workshop.latex.build.fromFolder": "books",
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/%RELATIVE_CWD_DIR%",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "book",
+      "command": "bash",
+      "args": [
+        "%WORKSPACE_FOLDER%/scripts/build",
+        "%DOC_EXT%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "LuaLaTeX (latexmk)",
+      "tools": [
+        "book"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.onSave.files.ignore": ["**/*.cls"],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.formatting.latex": "tex-fmt",
+  "latex-workshop.formatting.tex-fmt.args": [
+    "--config",
+    "%WORKSPACE_FOLDER%/tex-fmt.toml"
+  ],
+  "[latex-package]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true
+  },
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.rulers": [120],
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 120
+  }
+}
